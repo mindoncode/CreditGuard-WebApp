@@ -1,0 +1,87 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "jest": true,
+    "commonjs": true
+  },
+  "extends": ["airbnb", "airbnb-typescript", "plugin:prettier/recommended"],
+  "plugins": ["react", "prettier"],
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+  },
+  "rules": {
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": true,
+        "endOfLine": "auto"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "plugins": ["unused-imports", "simple-import-sort"],
+      "rules": {
+        "prettier/prettier": [
+          "error",
+          {
+            "singleQuote": true,
+            "endOfLine": "auto"
+          }
+        ],
+        "react/jsx-props-no-spreading": "off",
+        "react/require-default-props": "off",
+        "react/no-unstable-nested-components": "off",
+        "import/no-extraneous-dependencies": "off",
+        "jsx-a11y/anchor-is-valid": "off",
+        "simple-import-sort/imports": "error",
+        "simple-import-sort/exports": "error",
+        "unused-imports/no-unused-imports": "error",
+        "no-plusplus": "off",
+        "unused-imports/no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_"
+          }
+        ],
+        "no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_"
+          }
+        ],
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_"
+          }
+        ],
+        "no-console": "warn",
+        "linebreak-style":  ["error", "unix"]
+      }
+    },
+    {
+      "files": ["**/slice.ts"],
+      "plugins": ["unused-imports", "simple-import-sort"],
+      "extends": ["plugin:prettier/recommended"],
+      "parserOptions": {
+        "ecmaVersion": 2022
+      },
+      "rules": {
+        "no-param-reassign": "off"
+      }
+    },
+    {
+      "files": ["**/*.spec.*"],
+      "env": {
+        "mocha": true
+      },
+      "rules": {}
+    }
+  ],
+  "globals": {}
+}
